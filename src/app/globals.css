@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Fade In Cards */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(32px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.7s ease-out forwards;
+}
+
+/* Glow pulsante */
+@keyframes glowSlow {
+  0%, 100% { transform: scale(1); opacity: 0.1; }
+  50% { transform: scale(1.1); opacity: 0.2; }
+}
+.animate-glowSlow {
+  animation: glowSlow 6s ease-in-out infinite;
+}
+
+/* Flutuação do mapa */
+@keyframes mapFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+.animate-mapFloat {
+  animation: mapFloat 6s ease-in-out infinite;
+}
+
+/* Background gradient animado para botão */
+.bg-linear-to-r {
+  background-size: 200% 100%;
+  transition: background-position 0.5s;
+}
+.bg-linear-to-r:hover {
+  background-position: right center;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+
